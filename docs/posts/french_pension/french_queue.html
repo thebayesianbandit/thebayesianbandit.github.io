@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.324">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Brandon Scott">
+<meta name="dcterms.date" content="2026-12-15">
+
+<title>The Bayesian Bandit - Le travailleur est-il roi ? A Queuing Perspective on French Public Economics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css">
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">The Bayesian Bandit</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html" rel="" target="">
+ <span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html" rel="" target="">
+ <span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://thebayesianbandit.com/sports_book/" rel="" target="">
+ <span class="menu-text">Book</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/thebayesianbandit" rel="" target=""><i class="bi bi-github" role="img">
+</i> 
+ <span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/brandon-scott-5a7139211/" rel="" target=""><i class="bi bi-linkedin" role="img">
+</i> 
+ <span class="menu-text"></span></a>
+  </li>  
+</ul>
+            <div class="quarto-navbar-tools">
+</div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Le travailleur est-il roi ? A Queuing Perspective on French Public Economics</h1>
+                                <div class="quarto-categories">
+                <div class="quarto-category">python</div>
+                <div class="quarto-category">optimization</div>
+                <div class="quarto-category">operations</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Brandon Scott </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 15, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#le-mode-de-vie-français" id="toc-le-mode-de-vie-français" class="nav-link" data-scroll-target="#le-mode-de-vie-français">Le Mode de Vie Français</a>
+  <ul class="collapse">
+  <li><a href="#the-pay-as-you-go-queue" id="toc-the-pay-as-you-go-queue" class="nav-link" data-scroll-target="#the-pay-as-you-go-queue">The Pay-As-You-Go Queue</a></li>
+  <li><a href="#le-processus-de-poisson" id="toc-le-processus-de-poisson" class="nav-link" data-scroll-target="#le-processus-de-poisson">Le processus de Poisson</a></li>
+  <li><a href="#le-général" id="toc-le-général" class="nav-link" data-scroll-target="#le-général">Le général</a></li>
+  <li><a href="#the-levers" id="toc-the-levers" class="nav-link" data-scroll-target="#the-levers">The Levers</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>A few years ago, the movie <em>Mrs.&nbsp;Harris Goes to Paris</em> was released in theatres. The movie tells a story about an older british woman who works as a housekeeper for a few different clients. On one particular cleaning day, she falls in love with a dress from the company <em>Dior</em> and sets her mind on visiting Paris one day to purchase her own Dior dress. Through lots of hard work (and a bit of luck), she finally travels to Paris to get her Dior. When she arrives in Paris, the streets are filled with trash due to a strike by the sanitation workers. On her way to Dior, she chats with a parisian to understand why the streets are such a mess. He tells her that “In Paris, the worker is King”. While she is still set on getting her dress, much of her adventure in Paris entails empowering her new friends at Dior to stand up for themselves and be confident in their ideas and power. In short, while Mrs.&nbsp;Harris set out to find a dress, she eventually becomes the catalyst at Dior in helping the wokers “become King”.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/oFzAkmRTyes?si=A0Foy72H6V6mEXHE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+</iframe>
+</section>
+<section id="le-mode-de-vie-français" class="level1">
+<h1>Le Mode de Vie Français</h1>
+<section id="the-pay-as-you-go-queue" class="level2">
+<h2 class="anchored" data-anchor-id="the-pay-as-you-go-queue">The Pay-As-You-Go Queue</h2>
+<p>Obvioulsy the movie is a dramatization of reality (as are all movies), but the actual history of France clearly shows that the country is no stranger to protests and reform. 2023 was one of the more recent uprises by the people. In that year, President Macron, along with other politicians, proposed reforms to the government sponsored pension plan. Some of these reforms included <strong>raising the pension age from 62 to 64</strong> and <strong>requiring 40+ years of work</strong> (43 to be exact) to qualify for the state’s pension. As you can imagine, this was not taken well by the public.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/TAvSkqPLgNU?si=KtKYHu1oTXMjWT6m" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+</iframe>
+<p>Before you jump into full judgement mode, let’s take a quick look as to why the French government would risk losing popularity by changing the pension system. After all, no one likes it when someone else is touching “your” money right?</p>
+<p>The French operate on a <strong>retraite par répartition</strong> system, or <strong>pay-as-you-go</strong> pension. The system is fairly straightforward. Those who are currently part of the workforce directly fund the pensions of those who are retired. This system has been in place since post-WWII France. The French people view this system as part of their way of life. The youth take care of the elderly and believe in the rising generation to take care of them. In theory, this idea seems both community-driven and simple. So long as you have more workers than retirees, the system can thrive.</p>
+<p>Let’s turn this “qualitative” approach of the pension system to a more “quantitative” system. To begin, let’s draw a picture of what’s happening. In the video below, we show that there are three main players in this system: workers who produce the input of the system (money going into the pension), retirees who produce the output of the system (money leaving the pension), and the government who acts as a bank or buffer that holds the goods of the system.</p>
+<div style="width: 100%;">
+<p><video autoplay="" muted="" loop="" playsinline="" style="width: 100%; height: auto; display: block;"> <source src="https://pub-8b60b1420876461485e0e8b9a54bde58.r2.dev/french_post_vids/ThreePlayers.mp4" type="video/mp4"> Your browser does not support the video tag. </video></p>
+</div>
+<p>Not only does the government hold the goods, but they enact the policies that determine how much comes in and how much goes out. As mentioned previously, the age of retirement for French citizens was set at 62 and required 42 years of contribution to the fund. There were also other policies in place like the “auto enroll” policy, which meant at age 67 you would begin to receive payments from the pension, regardless of number of contributions.</p>
+<p>Let’s first look at how the system could operate pre-2023 reforms. If you were a government that operated a pay-as-you-go pension, how would you ensure that you had enough money? What rates do you set? How many workers do you need? There are so many different starting points for this kind of problem, but it helps to frame our three player model in a lens that we have used before. That’s right, we’re bringing in <strong>queue theory</strong>.</p>
+<p>In this light, how do we define arrivals and service? We don’t necessarily have a “queue” that retirees need to wait in once they retire. Once they retire, they immediately begin to receive benefits. So how do we model that? The answer is actually hidden in what we just said. When someone retirees, they don’t wait in line, but they are considered an <strong>arrival</strong>. Once they “arrive” at retirement, they are served until when? Till the end of mortality.</p>
+<p>Great! We just uncovered that our arrivals are modeled as the number of retirees in some fixed time interval and the service time is the mortality of retirees. But what queue model can we use that handles that? Particularly the point of no wait time? This is where a M/G/<span class="math inline">\infty</span> queue shines. Most queues we know of have some set number of servers (e.g.&nbsp;a drive thru operating with 2 speakers for placing orders). But, there are queues that have “infinite” serving capacity. A good example of this is a self-service parking garage. There is no designated server helping you. You serve yourself and however long it takes for you to finish parking is the service time. A general visual example of a M/G/<span class="math inline">\infty</span> queue is found below.</p>
+<div style="width: 100%;">
+<p><video autoplay="" muted="" loop="" playsinline="" style="width: 100%; height: auto; display: block;"> <source src="https://pub-8b60b1420876461485e0e8b9a54bde58.r2.dev/french_post_vids/InfQueue.mp4" type="video/mp4"> Your browser does not support the video tag. </video></p>
+</div>
+<p>Using this model in our pension system, a M/G/<span class="math inline">\infty</span> queue means we assume arrivals follow a Markovian process (typically a Poission process), service times are distributed following some “general” distribution, and as already mentioned, everyone “serves” themselves by continuing to receive payments till they pass.</p>
+</section>
+<section id="le-processus-de-poisson" class="level2">
+<h2 class="anchored" data-anchor-id="le-processus-de-poisson">Le processus de Poisson</h2>
+<p>Let’s begin to formally define this system by starting with our arrival process. Since we established previously that we need a process that fulfills the Markov property, we’ll use the gold standard in queue theory: <strong>the Poisson process</strong>. The Poisson is defined by the following features: discrete events happen over some continuous-time <span class="math inline">t</span>. The number of events that occur over this time <span class="math inline">t</span> is <span class="math inline">N(t)</span>. The average number of events that occur is <span class="math inline">\lambda</span>. Putting these together (with some other things), we get the Poisson distribution.</p>
+<p><span class="math display">
+P(N(t)=k) = \frac{(\lambda t)^{k} e^{-\lambda t}}{k!}
+</span></p>
+<p>A stochastic process is considered a Poisson process if: Increments are independent and stationary, there are no “simultaneous” events, and the time between increments follow an Exponential distribution. Obviously, in a real world situation like modeling a pension system, these features don’t exactly hold. However, we are using this as a good “approximation” to our truth. So, in this new “model” version of our pension world, we assume that retirees arrive following this process.</p>
+<p>Applying this to the system, we need to define what <span class="math inline">\lambda</span> will be for us. Since we know it needs to be the average number of events over a specific time period, we’ll say <span class="math inline">\lambda</span> is the average number of retirees entering the system per year.</p>
+</section>
+<section id="le-général" class="level2">
+<h2 class="anchored" data-anchor-id="le-général">Le général</h2>
+<p>Great, we’ve chosen a model process for how our retirees will “enter” the system. Now we need a process that “models” how long these retirees will stay in the system (i.e.&nbsp;the service rate distribution). Well, fortunately for us, we don’t actually need to pick a distribution! This is due to the <strong>insensitivity property</strong> of <span class="math inline">M/G/\infty</span> queues. Assuming steady-state, the number of customers in the system depends only on the arrival rate (<span class="math inline">\lambda</span>) and the mean service time. This means that the number of retirees currently in the system is just <span class="math inline">\lambda E[S]</span>, where <span class="math inline">E[S]</span> is the expected value (mean) of our general distribution.</p>
+</section>
+<section id="the-levers" class="level2">
+<h2 class="anchored" data-anchor-id="the-levers">The Levers</h2>
+<p>So far we’ve derived a way to model how many retirees enter the system per year and how long those retirees stay in the system (on a yearly level). We also showed that we can calculate the average number of retirees in the system from the insensitivity property. We now focus on how we can use these simple metrics to understand from a policy level what we should do.</p>
+<p>Let <span class="math inline">N_{R}</span> be the expected number of retirees in the system, <span class="math inline">N_{W}</span> be the size of the workforce, <span class="math inline">w</span> be the expected wage of this workforce, and <span class="math inline">b</span> be the pension benefit for each retiree. In order for this sytem to be balanced (all money flows from workforce to retirees), we need to set them equal to each other and find the rate at which the workforce contributes to these retirees. Let <span class="math inline">\tau</span> represent this rate. Putting these all together, we get the following equation.</p>
+<p><span class="math display">
+\tau \cdot w \cdot N_{W} = b \cdot N_{R}
+</span></p>
+<p>Rearranging this equation a bit, we get</p>
+<p><span class="math display">\tau = \rho \cdot \frac{N_{R}}{N_W}</span></p>
+<p>where <span class="math inline">\rho = \frac{b}{w}</span>. This simple equation tells a great story. Remember that <span class="math inline">\tau</span> is essentially the tax rate, how much current employees need to pay in for current retirees to continue receiving their benefits. Recall as well that <span class="math inline">N_{R} = \lambda E[S]</span>. With these, we can begin to see how the system needs to change once any of those variables change. In the video below, we begin by saying we have 100 retirees entering the system per year, each lasting on average 20 years, and about 2000 workers in the system. Holding a net-benefit-replacement rate (<span class="math inline">\rho</span>) of 50%, we end up with a tax rate of 50% needed to keep the system stable. Now watch as variables in the system change.</p>
+<div style="width: 100%;">
+<p><video autoplay="" muted="" loop="" playsinline="" style="width: 100%; height: auto; display: block;"> <source src="https://pub-8b60b1420876461485e0e8b9a54bde58.r2.dev/french_post_vids/PensionSensitivity.mp4" type="video/mp4"> Your browser does not support the video tag. </video></p>
+</div>
+<p>As shown in the video, the expected age increased by 20%, moving from 20 to 24 years. As a result, holding everything else constant, we needed to raise the tax rate to 60% to keep the system stable! Conversely, even with the age increase, we saw that if we decreased the inflow of retirees (i.e.&nbsp;changing policy on how one can claim retirement), the tax rate dropped back down to around 50%.</p>
+<p>Essentially, as a government, France has a few different levers to pull based on this equation. They can either raise retirment age to decrease the amount of time receiving benefits (decreasing <span class="math inline">E[S]</span>), increase the number of workers in the workforce (increase <span class="math inline">N_{W}</span> through things like immigration), or let these events occurs and raise the tax rate.</p>
+</section>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>Obviously this model is an incredibly simple view of a complex macro environment. Nevertheless, the beauty of simple models is that they capture the essence of the tension for decision makers. In this case, we see that there really aren’t too many “popular” decisions a government like France can go with to solve this pension problem. If you let nature takes its course and you raise taxes due to rising retirement “service”, you make the working population angry. If you increase the age to enter retirment, you make the soon to be retired population angry. If you increase the workforce by relaxing immigration, you make certain political parties angry.</p>
+<p>The point of this post was not to show that PAYG systems are bad nor to really take a stance on French public economics. It was really to show that there are so many different ways to model complex systems. We took a relatively simple principle from the field of Queue Theory and applied it to a real world phenomenon, where we could use our derived equations to understand the tension behind government policy. This is useful in many aspects of life to help us better understand what is (or at least should be) going on behind the decisions in organizations. Hopefully if you’re ever in a decision making position, you can use frameworks like this to help you better understand the tradeoffs you face and the different levers at your disposal.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<hr class="footer-divider" style="margin-top: 60px; opacity: 0.2;">
+<div class="bmc-container" style="text-align: center; margin: 40px 0; padding: 20px; background-color: rgba(0,0,0,0.02); border-radius: 8px;">
+  <p style="font-style: italic; font-size: 0.95em; margin-bottom: 15px;">
+    If you found this content helpful, consider supporting the journey!
+  </p>
+  <a href="https://www.buymeacoffee.com/thebayesianbandit" target="_blank" class="btn btn-outline-primary btn-sm" role="button" style="padding: 8px 16px; font-weight: 500;">
+    <i class="bi bi-ice-cream"></i> Buy Me an Ice Cream
+  </a>
+</div>
+
+
+
+</body></html>
